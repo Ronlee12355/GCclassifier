@@ -2,6 +2,7 @@
 % Please edit documentation in R/GCclassifier.R
 \docType{package}
 \name{GCclassifier}
+\alias{GCclassifier-package}
 \alias{GCclassifier}
 \title{GCclassifier: an R package for the prediction of molecular subtypes of gastric cancer}
 \description{
@@ -47,4 +48,12 @@ https://doi.org/10.1038/nm.3850.
 The Cancer Genome Atlas Research Network. Comprehensive molecular characterization of
 gastric adenocarcinoma. Nature 513, 202–209 (2014).
 https://doi.org/10.1038/nature13480
+}
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/Ronlee12355/GCclassifier}
+  \item Report bugs at \url{https://github.com/Ronlee12355/GCclassifier/issues}
+}
+
 }

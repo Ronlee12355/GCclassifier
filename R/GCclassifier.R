@@ -39,6 +39,5 @@
 #' gastric adenocarcinoma. Nature 513, 202–209 (2014).
 #' https://doi.org/10.1038/nature13480
 #'
-#' @docType package
 #' @name GCclassifier
-NULL
+"_PACKAGE"
