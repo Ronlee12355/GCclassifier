@@ -3,17 +3,20 @@
 \docType{data}
 \name{GSE62254_subtype}
 \alias{GSE62254_subtype}
-\title{Phenotype and subtype information of GEO dataset GSE62254}
+\title{Phenotype and Subtype Annotations for GSE62254}
 \format{
-A dataframe with 300 observations and 7 variables:
+A \code{data.frame} with 300 rows and 7 columns:
 \describe{
- \item{GEO_ID}{GEO id number}
- \item{Subgroup}{subtype information in EMP subtyping system}
- \item{Recur}{recurrence information, 1 means with recurrence}
- \item{DFS.m}{disease free survival (DFS), in months}
- \item{Death}{survial condition, 1 means death}
- \item{OS.m}{overall survival (OS), in months}
- \item{ACRG.sub}{subtype information in ACRG subtyping system}
+  \item{GEO_ID}{GEO sample accession number}
+  \item{Subgroup}{molecular subtype according to the EMP system
+    (\code{"EP"} or \code{"MP"})}
+  \item{Recur}{recurrence indicator (1 = recurrence)}
+  \item{DFS.m}{disease-free survival in months}
+  \item{Death}{death indicator (1 = death)}
+  \item{OS.m}{overall survival in months}
+  \item{ACRG.sub}{molecular subtype according to the ACRG system
+    (\code{"MSI"}, \code{"MSS/EMT"}, \code{"MSS/TP53+"}, or
+    \code{"MSS/TP53-"})}
 }
 }
 \source{
@@ -23,7 +26,13 @@ A dataframe with 300 observations and 7 variables:
 GSE62254_subtype
 }
 \description{
-A dataframe containing the subtype and survival information of 300
-gastric cancer samples.
+Clinical annotation for the 300 gastric cancer samples in
+\code{\link{GSE62254}}, including molecular subtype labels from the EMP
+and ACRG systems as well as survival outcomes.
+}
+\references{
+Cristescu, R., Lee, J., Nebozhyn, M. et al. (2015). Molecular analysis
+of gastric cancer identifies subtypes associated with distinct clinical
+outcomes. \emph{Nature Medicine}, 21, 449–456.
 }
 \keyword{datasets}

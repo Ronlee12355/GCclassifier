@@ -3,10 +3,10 @@
 \docType{data}
 \name{GSE62254}
 \alias{GSE62254}
-\title{Gene expression profile of GEO dataset GSE62254}
+\title{Gene Expression Profile of Gastric Cancer Cohort GSE62254}
 \format{
-A gene expression data frame with 1055 gene symbols
-and 300 samples:
+A \code{data.frame} with 1,055 rows (gene symbols) and 300 columns
+  (samples). Row names are HGNC gene symbols.
 }
 \source{
 \url{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE62254}
@@ -15,7 +15,14 @@ and 300 samples:
 GSE62254
 }
 \description{
-A dataset containing the gene expression profile of 300
-gastric cancer samples.
+A gene expression dataset of 300 primary gastric cancer samples from the
+GEO series GSE62254 (Cristescu et al., 2015). Expression values are
+log2-transformed. This dataset is a subset of the full series containing
+1,055 gene symbols selected for molecular subtyping.
+}
+\references{
+Cristescu, R., Lee, J., Nebozhyn, M. et al. (2015). Molecular analysis
+of gastric cancer identifies subtypes associated with distinct clinical
+outcomes. \emph{Nature Medicine}, 21, 449–456.
 }
 \keyword{datasets}

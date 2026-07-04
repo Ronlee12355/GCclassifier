@@ -2,7 +2,7 @@
 % Please edit documentation in R/classifyGC.R
 \name{classifyGC}
 \alias{classifyGC}
-\title{Gastric cancer molecular subtypes prediction}
+\title{Predict Gastric Cancer Molecular Subtypes}
 \usage{
 classifyGC(
   Expr = NULL,
@@ -15,33 +15,86 @@ classifyGC(
 )
 }
 \arguments{
-\item{Expr}{a dataframe or matrix with log2 scaled gene expression profiles,
-with samples in column and genes in rows, gene names should not be empty.}
+\item{Expr}{a numeric \code{data.frame} or \code{matrix} of log2-transformed
+gene expression values. Rows are genes, columns are samples. Row names
+(gene identifiers) and column names (sample identifiers) must be
+non-empty. The expression values must be non-negative and contain no
+missing values (\code{NA}).}
 
-\item{method}{subtyping classification model, should be either "ACRG", "EMP" or "TCGA". By default is "EMP".}
+\item{method}{character string specifying the classification system.
+One of \code{"EMP"}, \code{"ACRG"}, or \code{"TCGA"}. Default is
+\code{"EMP"}.}
 
-\item{idType}{a string which indicates which type of gene ids used in the rownames of GEP,
-should be one of "SYMBOL","ENSEMBL","ENTREZID" and "REFSEQ". By default is "SYMBOL".}
+\item{idType}{character string specifying the gene identifier type used
+in \code{Expr} row names. One of \code{"SYMBOL"}, \code{"ENSEMBL"},
+\code{"ENTREZID"}, or \code{"REFSEQ"}. If not \code{"SYMBOL"}, gene
+identifiers are automatically converted to gene symbols via
+\code{org.Hs.eg.db}. Default is \code{"SYMBOL"}.}
 
-\item{minPosterior}{minimal posterior probability to classify a sample in TCGA subtyping system. By default is 0.5.}
+\item{minPosterior}{numeric value between 0 and 1. The minimum posterior
+probability required to assign a subtype label. In the TCGA system,
+samples whose maximum subtype probability falls below this threshold
+are assigned \code{NA}. When \code{useMinPosterior = TRUE}, this
+threshold is also applied to the EMP system instead of the built-in
+Youden-index cutoff. Default is 0.5.}
 
-\item{useMinPosterior}{whether the minPosterior threshold is also used for EMT subtyping system. By default is FALSE.}
+\item{useMinPosterior}{logical. If \code{TRUE}, the \code{minPosterior}
+threshold replaces the default Youden-index cutoff for the EMP
+classifier. Has no effect for ACRG. Default is \code{FALSE}.}
 
-\item{maxp}{the maxp parameter used in \code{\link[impute]{impute.knn}} function,
-it is optional.}
+\item{maxp}{optional integer passed to the \code{maxp} argument of
+\code{\link[impute]{impute.knn}}. Controls the maximum number of
+genes used for k-nearest-neighbour imputation when missing signature
+genes need to be filled. Defaults to the total number of rows in the
+expression matrix.}
 
-\item{verbose}{a single logical value specifying to display detailed messages (when verbose=TRUE)
-or not (when verbose=FALSE).}
+\item{verbose}{logical. If \code{TRUE} (default), progress messages are
+printed at each step.}
 }
 \value{
-a dataframe with sample names and predicted molecular subtype labels. If the method
-is one of "EMP" and "TCGA", predicted probabilities of each subtype (with corresponding
-subtype column names) will be included.
+A \code{data.frame} with the column \code{sample} and the
+  predicted subtype in column \code{subtype}. For the EMP and TCGA
+  methods, additional columns report the posterior probability of each
+  subtype (rounded to two decimal places; values >0.99 and <0.01 are
+  displayed as \code{"> 0.99"} and \code{"< 0.01"}, respectively).
 }
 \description{
-Predict the molecular subtypes of gastric cancer samples,
-based on log2 scaled gene expression profiles (GEPs).
+Predict the molecular subtype of gastric cancer samples from
+log2-transformed gene expression profiles. Three classification
+systems are supported: EMP, ACRG, and TCGA. Each system is based on
+a random forest model trained on published signature genes.
 }
+\section{Classification systems}{
+
+\describe{
+  \item{EMP}{Epithelial–Mesenchymal Phenotype (Oh et al., 2018).
+    Two subtypes: \strong{EP} (epithelial) and \strong{MP} (mesenchymal).
+    MP is associated with poor prognosis.}
+  \item{ACRG}{Asian Cancer Research Group (Cristescu et al., 2015).
+    Four subtypes: \strong{MSI}, \strong{MSS/EMT}, \strong{MSS/TP53+},
+    and \strong{MSS/TP53-}.}
+  \item{TCGA}{The Cancer Genome Atlas (TCGA Network, 2014).
+    Four subtypes: \strong{CIN}, \strong{EBV}, \strong{GS}, and
+    \strong{MSI}. Samples below \code{minPosterior} are unclassified.}
+}
+}
+
+\section{Missing genes and imputation}{
+
+Signature genes absent from \code{Expr} are imputed via k-nearest-neighbour
+imputation (\code{\link[impute]{impute.knn}}). At least 90\% of the
+required signature genes must be present in the input data; otherwise the
+function stops with an error. Rows with zero median absolute deviation
+(MAD) are removed before imputation.
+}
+
+\section{Log2 transformation}{
+
+If the input data appear to be on the linear scale (detected by
+examining data quantiles), a log2(x + 1) transformation is applied
+automatically before classification.
+}
+
 \examples{
 data("GSE62254")
 result <- classifyGC(Expr = GSE62254, method = "ACRG", idType = "SYMBOL")

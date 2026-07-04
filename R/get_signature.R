@@ -1,14 +1,29 @@
-#' Extract signature genes in symbol/entrez ids from a specific gastric cancer molecular subtype classifier
+#' Extract Signature Genes of a Gastric Cancer Subtyping System
 #'
-#' @param method Molecular subtype for which features should be reported. This can be a string of 'EMP','TCGA' and 'ACRG' (default EMP)
+#' @description
+#' Retrieves the full list of signature genes used by a given gastric cancer
+#' molecular subtyping classifier. Gene symbols are returned alongside their
+#' corresponding Entrez IDs to facilitate downstream analyses such as pathway
+#' enrichment or cross-platform mapping.
 #'
-#' @return A data frame with signature genes
+#' @param method character string specifying the subtyping system whose
+#'   signature genes should be returned. One of \code{"EMP"}, \code{"TCGA"},
+#'   or \code{"ACRG"}. Default is \code{"EMP"}.
+#'
+#' @return A \code{data.frame} with three columns:
+#'   \describe{
+#'     \item{Symbol}{gene symbol (HGNC symbol)}
+#'     \item{Entrez}{Entrez gene ID (mapped via \code{org.Hs.eg.db})}
+#'     \item{Method}{the subtyping system the gene belongs to}
+#'   }
+#'
 #' @export
 #' @importFrom AnnotationDbi mapIds
 #' @import org.Hs.eg.db
 #'
 #' @examples
-#' get_signature(method = 'EMP')
+#' sig <- get_signature(method = "EMP")
+#' head(sig)
 get_signature <- function(method = 'EMP') {
   if (is.null(method)) {
     stop('Choose which molecular subtype signature genes should be reported')

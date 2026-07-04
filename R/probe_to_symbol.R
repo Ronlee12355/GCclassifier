@@ -1,25 +1,38 @@
-#' @title Aggregate gene expression profile(s) from probeset IDs to gene identifiers for microarray-based datasets
-#' @description This function could help to convert the gene expression profiles from probeset level to
-#' gene identifier (SYMBOL, ENSEMBL, ENTREZID) level.
+#' Aggregate Microarray Probe-Level Expression to Gene-Level Expression
 #'
-#' @param Expr a dataframe or matrix with log2 scaled gene expression profiles, with samples in columns,
-#' and probes in rows, rownames corresponding to the "probe" column in annotation file.
-#' @param annotation probeset ID annotation file, must have "probe" and "symbol" in colnames,
-#' "probe" corresponding to rownames in Expr and "sample" corresponding to the
-#' specified gene identifiers.
-#' @param aggregateMethod the method to calculate gene expression values if multiple probes
-#' map to the same symbol. The default is max.
+#' @description
+#' Converts microarray gene expression data from the probe-set level to the
+#' gene-identifier level (gene symbol). When multiple probes map to the same
+#' gene, their expression values are summarised according to the chosen
+#' aggregation method. The output is automatically checked and, if needed,
+#' log2-transformed.
 #'
-#' @importFrom magrittr %>%
+#' @param Expr a numeric \code{data.frame} or \code{matrix} of log2-transformed
+#'   (or linear-scale) gene expression values. Rows are probe IDs, columns are
+#'   samples. Row names must match the \code{probe} column in \code{annotation}.
+#'   Row names and column names must be non-empty. Values must be non-negative
+#'   with no missing values (\code{NA}).
+#' @param annotation a \code{data.frame} mapping probe identifiers to gene
+#'   symbols. Must contain the columns \code{probe} (matching the row names of
+#'   \code{Expr}) and \code{symbol} (the target gene identifier).
+#' @param aggregateMethod character string specifying how to summarise
+#'   expression when multiple probes map to the same gene. One of
+#'   \code{"max"} (default), \code{"mean"}, or \code{"median"}.
 #'
-#' @return a dataframe with log2 scaled gene expression profiles in specified gene identifier level.
+#' @return A \code{data.frame} of gene-level expression values, with gene
+#'   symbols as row names and samples as columns. The data are checked and,
+#'   if on the linear scale, log2-transformed via \code{\link{log2IfNeeded}}.
+#'
 #' @export
 #'
 #' @examples
 #' \dontrun{
-#' expr <- data.frame('v1'=runif(5), 'v2'=runif(5))
+#' expr <- data.frame('v1' = runif(5), 'v2' = runif(5))
 #' rownames(expr) <- paste0('xx', 1:5)
-#' anno <- data.frame('probe'=paste0('xx', 1:5), 'symbol'=c(letters[1:4], 'd'))
+#' anno <- data.frame(
+#'     'probe' = paste0('xx', 1:5),
+#'     'symbol' = c(letters[1:4], 'd')
+#' )
 #' probe_to_symbol(Expr = expr, annotation = anno, aggregateMethod = 'max')
 #' }
 

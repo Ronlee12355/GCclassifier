@@ -1,8 +1,27 @@
-#' Log2 scale gene expression if needed
+#' Log2-Transform Gene Expression Data (If on Linear Scale)
 #'
-#' @param df a data frame/matrix of gene expression that will be log2 transformed (default: NULL)
+#' @description
+#' Checks whether gene expression data are on the linear (unlogged) scale
+#' and, if so, applies a log2(x + 1) transformation. The detection heuristic
+#' examines the distribution of expression values: a log2 transformation is
+#' triggered when the 99th percentile exceeds 100, or when the data span a
+#' wide dynamic range with positive values consistent with raw counts. If
+#' the data already appear to be log2-transformed, they are returned
+#' unchanged.
 #'
-#' @return log2 scaled gene expression in data frame or matrix format
+#' @param df a numeric \code{data.frame} or \code{matrix} of gene expression
+#'   values to be assessed and, if necessary, log2-transformed.
+#'
+#' @return A \code{data.frame} or \code{matrix} of the same dimensions as
+#'   \code{df}, log2-transformed if the input was judged to be on the linear
+#'   scale, or unchanged otherwise. Negative values in the input (if any)
+#'   are replaced with \code{NA} before transformation.
+#'
+#' @note
+#' This function is called internally by \code{\link{classifyGC}} and
+#' \code{\link{probe_to_symbol}}. Most users will not need to call it
+#' directly.
+#'
 #' @export
 #'
 log2IfNeeded <- function(df = NULL) {

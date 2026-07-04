@@ -3,10 +3,10 @@
 \docType{data}
 \name{GSE26901}
 \alias{GSE26901}
-\title{Gene expression profile of GEO dataset GSE26901}
+\title{Gene Expression Profile of Gastric Cancer Cohort GSE26901}
 \format{
-A gene expression data frame with 19236 gene symbols
-and 109 samples:
+A \code{data.frame} with 19,236 rows (gene symbols) and 109
+  columns (samples). Row names are HGNC gene symbols.
 }
 \source{
 \url{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE26901}
@@ -15,7 +15,14 @@ and 109 samples:
 GSE26901
 }
 \description{
-A dataset containing the gene expression profile of 109
-gastric cancer samples.
+A gene expression dataset of 109 primary gastric cancer samples from the
+GEO series GSE26901 (Oh et al., 2018). Expression values are
+log2-transformed and span 19,236 gene symbols. This dataset is well
+suited for validating EMP-based mesenchymal phenotype predictions.
+}
+\references{
+Oh, S.C., Sohn, B.H., Cheong, J.H. et al. (2018). Clinical and genomic
+landscape of gastric cancer with a mesenchymal phenotype. \emph{Nature
+Communications}, 9, 1777.
 }
 \keyword{datasets}

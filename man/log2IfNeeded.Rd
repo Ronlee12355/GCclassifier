@@ -2,16 +2,31 @@
 % Please edit documentation in R/log2IfNeeded.R
 \name{log2IfNeeded}
 \alias{log2IfNeeded}
-\title{Log2 scale gene expression if needed}
+\title{Log2-Transform Gene Expression Data (If on Linear Scale)}
 \usage{
 log2IfNeeded(df = NULL)
 }
 \arguments{
-\item{df}{a data frame/matrix of gene expression that will be log2 transformed (default: NULL)}
+\item{df}{a numeric \code{data.frame} or \code{matrix} of gene expression
+values to be assessed and, if necessary, log2-transformed.}
 }
 \value{
-log2 scaled gene expression in data frame or matrix format
+A \code{data.frame} or \code{matrix} of the same dimensions as
+  \code{df}, log2-transformed if the input was judged to be on the linear
+  scale, or unchanged otherwise. Negative values in the input (if any)
+  are replaced with \code{NA} before transformation.
 }
 \description{
-Log2 scale gene expression if needed
+Checks whether gene expression data are on the linear (unlogged) scale
+and, if so, applies a log2(x + 1) transformation. The detection heuristic
+examines the distribution of expression values: a log2 transformation is
+triggered when the 99th percentile exceeds 100, or when the data span a
+wide dynamic range with positive values consistent with raw counts. If
+the data already appear to be log2-transformed, they are returned
+unchanged.
+}
+\note{
+This function is called internally by \code{\link{classifyGC}} and
+\code{\link{probe_to_symbol}}. Most users will not need to call it
+directly.
 }

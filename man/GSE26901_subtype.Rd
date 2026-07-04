@@ -3,22 +3,23 @@
 \docType{data}
 \name{GSE26901_subtype}
 \alias{GSE26901_subtype}
-\title{Phenotype and subtype information of GEO dataset GSE26901}
+\title{Phenotype and Subtype Annotations for GSE26901}
 \format{
-A dataframe with 109 observations and 12 variables:
+A \code{data.frame} with 109 rows and 12 columns:
 \describe{
- \item{Patients_ID}{patient id number}
- \item{Subgroup}{subtype information in EMP subtyping system}
- \item{Sex}{M: male; F: demale}
- \item{Age}{age information}
- \item{AJCC.stage}{AJCC TNM stage}
- \item{M.stage}{metastasis stage (0/1)}
- \item{Death (1=yes, 0=no)}{survial condition}
- \item{OS.m}{overall survival (OS), in months}
- \item{Recurrence (1=yes, 0=no)}{recurrence information}
- \item{RFS.m}{recurrence free survival (RFS), in months}
- \item{Adjuvant.chemo}{receive adjuvant chemo}
- \item{geo_accession}{GEO accession number}
+  \item{Patients_ID}{patient identifier}
+  \item{Subgroup}{molecular subtype according to the EMP system
+    (\code{"EP"} or \code{"MP"})}
+  \item{Sex}{sex (\code{"M"} = male, \code{"F"} = female)}
+  \item{Age}{age at diagnosis}
+  \item{AJCC.stage}{AJCC TNM stage}
+  \item{M.stage}{distant metastasis status (0 = absent, 1 = present)}
+  \item{Death (1=yes, 0=no)}{death indicator}
+  \item{OS.m}{overall survival in months}
+  \item{Recurrence (1=yes, 0=no)}{recurrence indicator}
+  \item{RFS.m}{recurrence-free survival in months}
+  \item{Adjuvant.chemo}{adjuvant chemotherapy received}
+  \item{geo_accession}{GEO sample accession number}
 }
 }
 \source{
@@ -28,7 +29,13 @@ A dataframe with 109 observations and 12 variables:
 GSE26901_subtype
 }
 \description{
-A dataframe containing the subtype and survival information of 109
-gastric cancer samples.
+Clinical annotation for the 109 gastric cancer samples in
+\code{\link{GSE26901}}, including molecular subtype labels from the EMP
+system, clinicopathological variables, and survival outcomes.
+}
+\references{
+Oh, S.C., Sohn, B.H., Cheong, J.H. et al. (2018). Clinical and genomic
+landscape of gastric cancer with a mesenchymal phenotype. \emph{Nature
+Communications}, 9, 1777.
 }
 \keyword{datasets}

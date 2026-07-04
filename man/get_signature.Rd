@@ -2,19 +2,30 @@
 % Please edit documentation in R/get_signature.R
 \name{get_signature}
 \alias{get_signature}
-\title{Extract signature genes in symbol/entrez ids from a specific gastric cancer molecular subtype classifier}
+\title{Extract Signature Genes of a Gastric Cancer Subtyping System}
 \usage{
 get_signature(method = "EMP")
 }
 \arguments{
-\item{method}{Molecular subtype for which features should be reported. This can be a string of 'EMP','TCGA' and 'ACRG' (default EMP)}
+\item{method}{character string specifying the subtyping system whose
+signature genes should be returned. One of \code{"EMP"}, \code{"TCGA"},
+or \code{"ACRG"}. Default is \code{"EMP"}.}
 }
 \value{
-A data frame with signature genes
+A \code{data.frame} with three columns:
+  \describe{
+    \item{Symbol}{gene symbol (HGNC symbol)}
+    \item{Entrez}{Entrez gene ID (mapped via \code{org.Hs.eg.db})}
+    \item{Method}{the subtyping system the gene belongs to}
+  }
 }
 \description{
-Extract signature genes in symbol/entrez ids from a specific gastric cancer molecular subtype classifier
+Retrieves the full list of signature genes used by a given gastric cancer
+molecular subtyping classifier. Gene symbols are returned alongside their
+corresponding Entrez IDs to facilitate downstream analyses such as pathway
+enrichment or cross-platform mapping.
 }
 \examples{
-get_signature(method = 'EMP')
+sig <- get_signature(method = "EMP")
+head(sig)
 }

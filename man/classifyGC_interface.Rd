@@ -2,13 +2,20 @@
 % Please edit documentation in R/classifyGC_interface.R
 \name{classifyGC_interface}
 \alias{classifyGC_interface}
-\title{The Shiny interface of gastric cancer molecular subtypes prediction}
+\title{Launch the Shiny Web Interface for Gastric Cancer Subtyping}
 \usage{
 classifyGC_interface()
 }
 \description{
-This function runs the Shiny app for subtypes prediction of gastric cancer. The maximum upload file size is 30MB.
+Starts an interactive Shiny application that provides a graphical user
+interface for gastric cancer molecular subtype prediction. Users can
+upload their own gene expression data, configure classification
+parameters, run predictions, and download the results — all through
+the web browser without writing R code. The maximum upload file size
+is 30 MB.
 }
 \examples{
-classifyGC_interface()
+if (interactive()) {
+    classifyGC_interface()
+}
 }
